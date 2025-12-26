@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samango Studios™ | Official Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 100, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 150, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(150, 0, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .logo span {
+            color: #ff0066;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            max-width: 900px;
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #aaa;
+            font-weight: 400;
+        }
+
+        .owners {
+            font-size: 1rem;
+            margin-bottom: 3rem;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: #ff0066;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #cc0052;
+        }
+
+        .btn-discord {
+            background: #5865F2;
+            color: #fff;
+        }
+
+        .btn-discord:hover {
+            background: #4752c4;
+        }
+
+        .discord-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .games-section {
+            max-width: 1000px;
+            width: 100%;
+            margin-bottom: 3rem;
+        }
+
+        .games-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        .game-card {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            border-color: #ff0066;
+            transform: translateY(-5px);
+        }
+
+        .game-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #ff0066;
+            font-weight: 900;
+        }
+
+        .game-card p {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .game-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 255, 100, 0.2);
+            color: #00ff64;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .owners-section {
+            max-width: 1000px;
+            width: 100%;
+            margin-bottom: 3rem;
+        }
+
+        .owners-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .owners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        .owner-card {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .owner-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 900;
+        }
+
+        .owner-card.cheezit h3 {
+            color: #ff8800;
+        }
+
+        .owner-card.spool h3 {
+            color: #00a8ff;
+        }
+
+        .owner-role {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(255, 0, 102, 0.2);
+            color: #ff0066;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .owner-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-links {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.2s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: #0f0f0f;
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 8px;
+            max-width: 650px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 2rem;
+            font-weight: 300;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .close:hover {
+            color: #fff;
+        }
+
+        .modal h2 {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 900;
+        }
+
+        .modal h3 {
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ff0066;
+        }
+
+        .modal p {
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            text-align: left;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SAMANGO <span>STUDIOS™</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#games">GAMES</a></li>
+                <li><a href="#owners">OWNERS</a></li>
+                <li><a href="#" id="privacyLink">PRIVACY</a></li>
+                <li><a href="#" id="termsLink">TERMS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>SAMANGO STUDIOS™</h1>
+            <p class="subtitle">a gorilla tag fan game horror experience</p>
+            <p class="owners">CHEEZIT & SPOOL</p>
+            
+            <div class="cta-buttons">
+                <a href="https://discord.gg/cHRveUUfbG" target="_blank" class="btn btn-discord">
+                    <svg class="discord-icon" viewBox="0 0 71 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2888 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0921 48.2228C48.9662 48.2707 48.9102 48.4172 48.9718 48.5383C50.038 50.6034 51.2554 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7545 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z" fill="currentColor"/>
+                    </svg>
+                    JOIN DISCORD
+                </a>
+            </div>
+        </div>
+
+        <div class="owners-section" id="owners">
+            <h2>THE TEAM</h2>
+            <div class="owners-grid">
+                <div class="owner-card cheezit">
+                    <h3>CHEEZIT</h3>
+                    <span class="owner-role">OWNER</span>
+                    <p>The main guy behind everything - makes stuff happen and keeps the vision alive</p>
+                </div>
+                <div class="owner-card spool">
+                    <h3>SPOOL</h3>
+                    <span class="owner-role">CO-OWNER</span>
+                    <p>Handles the tech side and development work to bring the games to life</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="games-section" id="games">
+            <h2>OUR GAMES</h2>
+            <div class="games-grid">
+                <div class="game-card" onclick="window.open('https://discord.gg/cHRveUUfbG', '_blank')">
+                    <h3>FMH+</h3>
+                    <p>inspired by the original FMH and Fun Monkey Horror with better graphics and an awesome community</p>
+                    <span class="game-status">ACTIVE</span>
+                </div>
+                <div class="game-card" onclick="window.open('https://discord.gg/cHRveUUfbG', '_blank')">
+                    <h3>CRITERA</h3>
+                    <p>pet sim x and grow a garden combined into a gorilla tag fan game</p>
+                    <span class="game-status">ACTIVE</span>
+                </div>
+                <div class="game-card" onclick="window.open('https://discord.gg/sFbTbZf5BK', '_blank')">
+                    <h3>PENGU NIGHTMARE</h3>
+                    <p>Pengu Nightmares is a VR horror adventure where you strap into your flippers, lock eyes with rampaging penguin monstrosities, and use icy slides and quick wits to outmaneuver them in a shifting frozen labyrinth. Can you survive the cold and the claws?</p>
+                    <span class="game-status">ACTIVE</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#" id="privacyLinkFooter">PRIVACY POLICY</a>
+            <a href="#" id="termsLinkFooter">TERMS OF SERVICE</a>
+            <a href="mailto:cheezitv@gmail.com">CONTACT</a>
+        </div>
+        <p>&copy; 2025 SAMANGO STUDIOS™. ALL RIGHTS RESERVED. | ALL GAMES ON THIS WEBSITE ARE FULLY OWNED BY SAMANGO STUDIOS™</p>
+    </footer>
+
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closePrivacy">&times;</span>
+            <h2>Privacy Policy</h2>
+            <p><strong>Last Updated:</strong> November 17, 2025</p>
+            
+            <p>This Privacy Policy explains how Samango Studios™ ("we," "us," or "our") collects, uses, and shares your personal information when you play our VR game FMH+ or interact with any Samango Studios™ services.</p>
+
+            <p>By installing, accessing, or using FMH+, you agree to the terms of this Privacy Policy.</p>
+            
+            <h3>1. Information We Collect</h3>
+            <p>When you play FMH+, we collect certain information that may be used to identify or relate to you. This includes:</p>
+            
+            <p><strong>Device and Technical Data:</strong> Your device's IP address, unique identifier, hardware and software specifications, and platform information (Meta, SteamVR, etc.).</p>
+            
+            <p><strong>Account Information:</strong> Your PlayFab ID (if you create or use a PlayFab account).</p>
+            
+            <p><strong>In-Game Data:</strong> Gameplay progress, analytics related to usage, player activity, crash logs, errors, and performance metrics.</p>
+            
+            <h3>2. How We Use Your Information</h3>
+            <p>We use your information to operate FMH+, improve gameplay performance and stability, personalize your game experience, monitor analytics and usage, protect against cheating and fraud, and communicate updates or important changes.</p>
+            
+            <h3>3. Information Sharing</h3>
+            <p>We do not sell your personal information. We only share your information with your consent, with trusted service providers (like PlayFab), to comply with legal requirements, or as aggregated/anonymized data for analytics.</p>
+            
+            <h3>4. Behavioral / Targeted Advertising</h3>
+            <p>We may use certain collected information to display interest-based advertisements. You can opt out at http://optout.aboutads.info/</p>
+            
+            <h3>5. Your Rights</h3>
+            <p>You have the right to access, correct, or request deletion of your personal information. Contact us at cheezitv@gmail.com</p>
+            
+            <h3>6. Data Retention</h3>
+            <p>We retain data for as long as needed to operate FMH+ unless you request deletion.</p>
+            
+            <h3>7. Children's Privacy</h3>
+            <p>FMH+ is not intended for users under the age of 10. We do not knowingly collect personal information from children under 10.</p>
+            
+            <h3>8. Contact Us</h3>
+            <p>For questions about this Privacy Policy, contact us at cheezitv@gmail.com</p>
+            
+            <h3>9. Intellectual Property Protection</h3>
+            <p>All game assets, code, models, textures, sounds, and content within FMH+ are protected by copyright law. Any unauthorized extraction, modification, redistribution, or use of game assets is strictly prohibited and may result in legal action, including copyright infringement claims and potential litigation.</p>
+        </div>
+    </div>
+
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeTerms">&times;</span>
+            <h2>Terms of Service</h2>
+            <p><strong>Last Updated:</strong> November 17, 2025</p>
+            
+            <p>Welcome to FMH+, a VR fan game created and operated by Samango Studios™. These Terms of Service govern your access to and use of FMH+ and related services.</p>
+
+            <p>By installing, accessing, or using FMH+, you agree to these Terms.</p>
+            
+            <h3>1. Eligibility</h3>
+            <p>You must be at least 10 years old to use FMH+. If you are under 18, a parent or legal guardian must review and accept these Terms on your behalf.</p>
+            
+            <h3>2. License to Use FMH+</h3>
+            <p>We grant you a non-exclusive, limited, non-transferable license to use FMH+ for personal, non-commercial use only. You may not sell, modify, reverse-engineer, or use the game for commercial purposes.</p>
+            
+            <h3>3. User Accounts & PlayFab</h3>
+            <p>FMH+ may use PlayFab or other third-party systems. You are responsible for keeping your login credentials secure.</p>
+            
+            <h3>4. Prohibited Behavior</h3>
+            <p>You agree not to harass others, impersonate staff, use cheats or hacks, or engage in illegal activity. Violations may result in warnings, suspension, or permanent bans.</p>
+            
+            <h3>5. Virtual Reality Safety</h3>
+            <p>VR can cause motion sickness, disorientation, or physical injury. Use the game in a clear, safe play area and stop if you feel discomfort.</p>
+            
+            <h3>6. Disclaimer of Warranties</h3>
+            <p>FMH+ is provided "as is" without guarantees. We are not responsible for errors, server outages, or data loss.</p>
+            
+            <h3>7. Limitation of Liability</h3>
+            <p>Samango Studios™ is not liable for personal injury, data loss, hardware damage, or service outages.</p>
+            
+            <h3>8. Termination</h3>
+            <p>We may suspend or terminate your access if you violate these Terms. You may terminate by uninstalling FMH+.</p>
+            
+            <h3>9. Contact Information</h3>
+            <p>For questions about these Terms, contact us at cheezitv@gmail.com</p>
+            
+            <h3>10. Intellectual Property & Asset Protection</h3>
+            <p>All content within FMH+ including but not limited to: code, 3D models, textures, audio files, animations, maps, and game mechanics are the exclusive property of Samango Studios™ and are protected under copyright law. Any unauthorized extraction, modification, reverse engineering, decompilation, or redistribution of game assets is strictly prohibited. Violators will be subject to DMCA takedown notices, permanent bans, and potential legal action including copyright infringement lawsuits. We actively monitor and pursue legal remedies against asset theft.</p>
+        </div>
+    </div>
+
+    <script>
+        const privacyModal = document.getElementById('privacyModal');
+        const termsModal = document.getElementById('termsModal');
+        const privacyLink = document.getElementById('privacyLink');
+        const privacyLinkFooter = document.getElementById('privacyLinkFooter');
+        const termsLink = document.getElementById('termsLink');
+        const termsLinkFooter = document.getElementById('termsLinkFooter');
+        const closePrivacy = document.getElementById('closePrivacy');
+        const closeTerms = document.getElementById('closeTerms');
+
+        privacyLink.onclick = function(e) {
+            e.preventDefault();
+            privacyModal.style.display = 'block';
+        }
+
+        privacyLinkFooter.onclick = function(e) {
+            e.preventDefault();
+            privacyModal.style.display = 'block';
+        }
+
+        termsLink.onclick = function(e) {
+            e.preventDefault();
+            termsModal.style.display = 'block';
+        }
+
+        termsLinkFooter.onclick = function(e) {
+            e.preventDefault();
+            termsModal.style.display = 'block';
+        }
+
+        closePrivacy.onclick = function() {
+            privacyModal.style.display = 'none';
+        }
+
+        closeTerms.onclick = function() {
+            termsModal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == privacyModal) {
+                privacyModal.style.display = 'none';
+            }
+            if (event.target == termsModal) {
+                termsModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
